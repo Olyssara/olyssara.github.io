@@ -5,233 +5,381 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Olyssara | Komunitas open source Indonesia</title>
 <meta name="description" content="Olyssara adalah komunitas open source Indonesia. Fokus pada AI agent, tools, dan ide eksperimental yang menarik.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050505">
 <meta property="og:title" content="Olyssara | Komunitas open source Indonesia">
 <meta property="og:description" content="Bangun AI agent, buat tools berguna, dan coba ide baru bersama developer Indonesia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-120 -120 240 240'%3E%3Crect x='-120' y='-120' width='240' height='240' rx='48'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M-106 -38a68 68 0 1 0 136 0a68 68 0 1 0 -136 0ZM-30 38a68 68 0 1 0 136 0a68 68 0 1 0 -136 0Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(1.25rem,5vw,4.5rem)}
+:root{--bg:#050505;--card:#080808;--line:#262626;--mute:#8a8a8a;--dim:#4a4a4a;--r:30px;--pad:clamp(1.4rem,4vw,3.5rem)}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#000;color:#fff;font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{margin:0;background:var(--bg) radial-gradient(#1d1d1d 1.1px,transparent 1.3px) 0 0/30px 30px;color:#fff;font:300 1.0625rem/1.7 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
-.dark{--bg:#000;--fg:#fff;--mute:#8f8f8f;--line:#2a2a2a}
-.light{--bg:#fff;--fg:#000;--mute:#595959;--line:#d6d6d6}
-.section{background:var(--bg);color:var(--fg);padding:clamp(5rem,12vw,10rem) var(--pad)}
-.wrap{max-width:1200px;margin:0 auto}
+:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.card{position:relative}
+section{margin-top:clamp(4.5rem,10vw,8rem)}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4.2vw,3.1rem)}
+.sub{color:var(--mute);max-width:36rem;margin:.9rem 0 0}
+.head{padding:0 0 2.2rem}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:1.1rem var(--pad);color:#fff;mix-blend-mode:difference}
-.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:600;letter-spacing:.01em}
-.brand svg{width:28px;height:28px}
-.nav ul{display:flex;align-items:center;gap:clamp(1rem,3vw,2.2rem);list-style:none;margin:0;padding:0;font-size:.95rem}
-.nav ul a{text-decoration:none;opacity:.8}
-.nav ul a:hover{opacity:1}
-.nav .pill{border:1px solid currentColor;border-radius:99px;padding:.4rem 1rem;opacity:1}
-@media(max-width:640px){.nav .hide-sm{display:none}}
+.nav{position:sticky;top:.8rem;z-index:20;margin:.8rem auto 0;max-width:1180px;width:calc(100% - clamp(2rem,8vw,4rem));display:flex;align-items:center;justify-content:space-between;padding:.55rem .6rem .55rem 1.2rem;background:rgba(5,5,5,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid var(--line);border-radius:99px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:500}
+.brand svg{width:24px;height:24px;fill:#fff}
+.nav ul{display:flex;align-items:center;gap:clamp(.8rem,2.4vw,1.8rem);list-style:none;margin:0;padding:0;font-size:.92rem}
+.nav ul a{text-decoration:none;color:var(--mute);transition:color .2s}
+.nav ul a:hover{color:#fff}
+@media(max-width:760px){.nav .hide-sm{display:none}}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:.6rem;font:inherit;font-weight:500;text-decoration:none;padding:.95rem 1.6rem;border-radius:99px;border:1px solid var(--fg);cursor:pointer;transition:background .2s,color .2s}
-.btn-solid{background:var(--fg);color:var(--bg)}
-.btn-solid:hover{background:transparent;color:var(--fg)}
-.btn-line{background:transparent;color:var(--fg)}
-.btn-line:hover{background:var(--fg);color:var(--bg)}
-.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.4rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:500 .95rem Poppins,sans-serif;text-decoration:none;padding:.8rem 1.5rem;border-radius:99px;border:1.5px solid #fff;cursor:pointer;transition:background .2s,color .2s}
+.btn.solid{background:#fff;color:#000}.btn.solid:hover{background:transparent;color:#fff}
+.btn.ghost{background:transparent;color:#fff}.btn.ghost:hover{background:#fff;color:#000}
+.btn.sm{padding:.5rem 1.1rem;font-size:.88rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
 
 /* hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:2rem;padding-top:7rem;padding-bottom:4rem;overflow:hidden}
-.hero h1,.cta h2,.how h2,.rows dt{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em}
-.hero h1{font-size:clamp(3.2rem,9.2vw,8.6rem);line-height:.94}
-.lead{max-width:34rem;margin:2rem 0 0;color:var(--mute);font-size:1.15rem}
-.mark{width:min(44vw,520px);justify-self:center;overflow:visible;aspect-ratio:1}
-.mark path{fill:var(--fg)}
-@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:6rem}.mark{order:-1;width:min(62vw,300px);justify-self:start}}
+.hero{position:relative;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:1rem;padding:clamp(2rem,5vw,4rem) 0;min-height:min(86svh,640px);margin-top:clamp(1rem,3vw,2rem)}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;border-radius:50%;background:#fff;opacity:.12;animation:tw var(--d) var(--b) infinite}
+@keyframes tw{50%{opacity:.9}}
+.hero-copy{position:relative}
+.title{font-weight:700;font-size:clamp(2.5rem,8.4vw,6.4rem);line-height:1;letter-spacing:.07em;margin-left:-.04em}
+.title span{display:inline-block;opacity:0;animation:up .75s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--i)*.1s) forwards}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rule{position:relative;height:2px;margin:1.3rem 0 1.1rem;width:0;background:#fff;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) 1.3s forwards}
+.rule::after{content:"";position:absolute;top:-1px;left:0;width:110px;height:4px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:sweep 3.6s linear 2.5s infinite}
+@keyframes grow{to{width:min(100%,34rem)}}
+@keyframes sweep{from{transform:translateX(-120px)}to{transform:translateX(34rem)}}
+.kicker{font-weight:500;font-size:.8rem;letter-spacing:.32em;color:var(--mute)}
+.type{display:flex;align-items:center;gap:.7rem;margin-top:1.4rem;font-size:clamp(1.2rem,2.6vw,1.7rem);color:#e5e5e5;min-height:2.4rem}
+.type b{color:var(--dim);font-weight:300}
+.cursor{width:3px;height:1.6em;background:#fff;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.lead{max-width:34rem;color:var(--mute);margin:1.2rem 0 0}
+.orb{width:100%;max-width:400px;justify-self:center;position:relative}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.orb{max-width:240px;order:-1;justify-self:start}}
 
-/* what we do */
-.rows{margin:0;border-top:1px solid var(--line)}
-.rows div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.5rem 3rem;align-items:baseline;padding:2.2rem 0;border-bottom:1px solid var(--line)}
-.rows dt{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1}
-.rows dd{margin:0;color:var(--mute);max-width:34rem}
-.title{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 3rem}
-@media(max-width:700px){.rows div{grid-template-columns:1fr;gap:.6rem}}
+/* marquee */
+.marq{padding:1.3rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.track span{display:flex;align-items:center;gap:2.2rem;padding-right:2.2rem;font-weight:500;font-size:clamp(1.3rem,2.8vw,2rem);white-space:nowrap}
+.track em{font-style:normal;color:var(--dim)}
+.track i{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-/* how */
-.how .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,6vw,6rem);align-items:start}
-.how h2{font-size:clamp(2.6rem,6vw,5rem);line-height:1}
-.steps{counter-reset:s;list-style:none;margin:2.5rem 0 0;padding:0}
-.steps li{counter-increment:s;display:grid;grid-template-columns:2.6rem 1fr;padding:1rem 0;border-top:1px solid var(--line)}
-.steps li::before{content:counter(s);font-family:var(--serif);font-size:1.5rem;line-height:1.3}
-.steps strong{font-weight:600}
-.steps span{display:block;color:var(--mute);font-size:.98rem}
-.code{background:#000;color:#fff;border-radius:20px;overflow:hidden}
-.code header{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem .8rem 1.4rem;border-bottom:1px solid #2a2a2a;font-size:.9rem;color:#8f8f8f}
-.copy{font:inherit;font-size:.88rem;color:#fff;background:transparent;border:1px solid #3a3a3a;border-radius:99px;padding:.3rem .9rem;cursor:pointer;transition:background .2s,color .2s}
+/* pillars */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.pill{padding:2.2rem 2rem 2.4rem;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .25s}
+.pill:hover{border-color:#555}
+.pill::before{content:"";position:absolute;top:-1px;left:24px;width:90px;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:slide 6s ease-in-out var(--d,0s) infinite}
+@keyframes slide{50%{transform:translateX(calc(min(30vw,376px) - 150px))}}
+.pill svg{width:64px;height:64px;margin-bottom:1.6rem;overflow:visible}
+.pill h3{font-size:1.9rem}
+.pill p{color:var(--mute);margin:.8rem 0 0;font-size:1rem}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.5rem}
+.ideas div{padding:1.5rem 0 1.8rem;border-top:1px solid var(--line);transition:border-color .25s}
+.ideas div:hover{border-top-color:#fff}
+.ideas h3{font-size:1.15rem}
+.ideas p{margin:.5rem 0 0;color:var(--mute);font-size:.95rem;transition:color .25s}
+.note{color:var(--dim);font-size:.9rem;margin:1.4rem 0 0}
+@media(max-width:860px){.ideas{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.ideas{grid-template-columns:1fr}}
+
+/* flow */
+.how{padding:0}
+.flow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:2.6rem 0 0;padding:0;counter-reset:f}
+.flow::before,.flow::after{content:"";position:absolute;top:34px;left:12.5%;height:3px;border-radius:3px}
+.flow::before{right:12.5%;background:repeating-linear-gradient(90deg,#262626 0 3px,transparent 3px 12px)}
+.flow::after{width:0;background:#fff;animation:prog 8s linear infinite}
+@keyframes prog{0%{width:0}75%,100%{width:75%}}
+.dot{position:absolute;top:28px;left:12.5%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:#fff;animation:trav 8s linear infinite}
+@keyframes trav{0%{left:12.5%}75%,100%{left:87.5%}}
+.flow li{position:relative;text-align:center;padding:0 .8rem}
+.node{position:relative;display:grid;place-items:center;width:68px;height:68px;margin:0 auto 1.4rem;border-radius:50%;background:var(--card);border:2px solid #3a3a3a;font-weight:700;font-size:1.5rem}
+.node::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0;animation:ring 8s calc(var(--k)*2s) infinite}
+@keyframes ring{0%{opacity:1;transform:scale(1)}22%,100%{opacity:0;transform:scale(1.5)}}
+.flow h3{font-size:1.35rem}
+.flow p{margin:.4rem 0 0;color:var(--mute);font-size:.95rem}
+@media(max-width:760px){.flow{grid-template-columns:1fr;gap:1.8rem;margin-top:2rem}.flow::before,.flow::after,.dot{display:none}.flow li{display:grid;grid-template-columns:68px 1fr;gap:0 1.2rem;text-align:left;padding:0}.node{margin:0;grid-row:span 2}}
+.term{margin:2.6rem auto 0;max-width:720px;background:#000;border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.term header{display:flex;justify-content:space-between;align-items:center;padding:.6rem .7rem .6rem 1.2rem;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+.term header span{display:flex;gap:.4rem;align-items:center}
+.term header i{width:9px;height:9px;border-radius:50%;background:#333}
+.copy{font:400 .82rem Poppins,sans-serif;color:#fff;background:transparent;border:1px solid #3a3a3a;border-radius:99px;padding:.3rem .9rem;cursor:pointer;transition:background .2s,color .2s}
 .copy:hover{background:#fff;color:#000}
-.code pre{margin:0;padding:1.4rem;overflow-x:auto;font:.9rem/1.85 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.code .c{color:#7a7a7a}
-@media(max-width:860px){.how .grid{grid-template-columns:1fr}}
+.term pre{margin:0;padding:1.2rem 1.4rem;overflow-x:auto;font:.88rem/1.9 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.term .c{color:#6a6a6a}
+
+/* principles + faq */
+/* principles */
+.pr-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.pr-list{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem}
+.pr-tab{position:relative;font:500 clamp(2.2rem,5.4vw,4rem)/1.15 Poppins,sans-serif;letter-spacing:-.02em;color:var(--dim);background:none;border:0;padding:.15rem 0 .5rem;cursor:pointer;text-align:left;transition:color .3s}
+.pr-tab:hover{color:#bdbdbd}
+.pr-tab.on{color:#fff}
+.pr-tab::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:#fff}
+.pr-tab.on::after{animation:prfill 5.5s linear forwards}
+@keyframes prfill{to{width:100%}}
+.pr-view{min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.pr-ic svg{display:none;width:128px;height:128px;overflow:visible}
+.pr-ic svg.on{display:block;animation:prin .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes prin{from{opacity:0;transform:scale(.85) rotate(-8deg)}to{opacity:1;transform:none}}
+.pr-view p{margin:1.8rem 0 0;font-size:1.2rem;color:#d0d0d0;max-width:26rem;min-height:5.2em}
+@media(max-width:860px){.pr-wrap{grid-template-columns:1fr}.pr-view{min-height:0}.pr-list{flex-direction:row;flex-wrap:wrap;gap:.2rem 1.6rem}.pr-tab{font-size:clamp(1.7rem,7vw,2.4rem)}.pr-ic svg{width:96px;height:96px}}
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.3rem 0;cursor:pointer;list-style:none;font-weight:500;font-size:1.1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;font-weight:300;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 1.4rem;color:var(--mute);max-width:40rem}
 
 /* cta + footer */
-.cta{text-align:center}
-.cta h2{font-size:clamp(2.8rem,8vw,7rem);line-height:1;max-width:14ch;margin:0 auto}
-.cta p{color:var(--mute);max-width:30rem;margin:1.8rem auto 0}
+.cta{text-align:center;padding:clamp(1rem,4vw,3rem) 0}
+.cta h2{font-size:clamp(2.2rem,6vw,4.6rem);max-width:14ch;margin:0 auto}
+.cta p{color:var(--mute);margin:1.2rem auto 0;max-width:30rem}
 .cta .actions{justify-content:center}
-.foot{background:#000;color:#8f8f8f;border-top:1px solid #2a2a2a;padding:2.5rem var(--pad);font-size:.95rem}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
-.foot nav{display:flex;gap:1.5rem}
-.foot a{text-decoration:none}.foot a:hover{color:#fff}
-.heart{display:inline-block;width:.9em;height:.9em;vertical-align:-.08em;fill:#fff}
+.foot{display:block;position:relative;margin-top:clamp(4.5rem,10vw,8rem);text-align:center;padding-top:2.8rem;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden}
+.foot .m{width:34px;height:34px;fill:#fff}
+.foot h3{font-size:1.4rem;margin-top:.8rem;letter-spacing:.02em}
+.foot p{margin:.4rem 0 0;color:var(--mute);font-size:.95rem}
+.foot nav{display:flex;justify-content:center;gap:1.6rem;margin-top:1rem;font-size:.92rem}
+.foot nav a{color:var(--mute);text-decoration:none}.foot nav a:hover{color:#fff}
+.heart{width:.95em;height:.95em;vertical-align:-.1em;fill:#fff;animation:hb 1.6s infinite}
+@keyframes hb{0%,30%,60%,100%{transform:scale(1)}15%{transform:scale(1.3)}45%{transform:scale(1.2)}}
+.waves{display:block;width:100%;height:90px;margin-top:1.4rem}
+.waves path{animation:wv var(--s) linear infinite}
+@keyframes wv{to{transform:translateX(var(--x))}}
+.bottom{height:0;margin-bottom:2rem}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.title span{opacity:1}.rule{width:min(100%,34rem)}}
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mk" viewBox="-120 -120 240 240"><path fill-rule="evenodd" d="M-106 -38a68 68 0 1 0 136 0a68 68 0 1 0 -136 0ZM-30 38a68 68 0 1 0 136 0a68 68 0 1 0 -136 0Z"/></symbol>
+</defs></svg>
+
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Olyssara, ke atas">
-    <svg viewBox="-120 -120 240 240" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M-106 -38a68 68 0 1 0 136 0a68 68 0 1 0 -136 0ZM-30 38a68 68 0 1 0 136 0a68 68 0 1 0 -136 0Z"/></svg>
-    Olyssara
-  </a>
+  <a class="brand" href="#top" aria-label="Olyssara, ke atas"><svg><use href="#mk"/></svg>Olyssara</a>
   <ul>
     <li class="hide-sm"><a href="#fokus">Fokus</a></li>
+    <li class="hide-sm"><a href="#ide">Ide</a></li>
     <li class="hide-sm"><a href="#ikut">Cara ikut</a></li>
-    <li><a class="pill" href="https://github.com/Olyssara" target="_blank" rel="noopener">GitHub</a></li>
+    <li class="hide-sm"><a href="#faq">FAQ</a></li>
+    <li><a class="btn solid sm" href="https://github.com/Olyssara" target="_blank" rel="noopener">GitHub</a></li>
   </ul>
 </header>
 
-<main id="top">
-  <section class="section dark hero">
-    <div>
-      <h1>Bangun agent,<br>coba ide baru.</h1>
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <div class="stars" id="stars"></div>
+    <div class="hero-copy">
+      <h1 class="title" aria-label="Olyssara"><span style="--i:0">O</span><span style="--i:1">L</span><span style="--i:2">Y</span><span style="--i:3">S</span><span style="--i:4">S</span><span style="--i:5">A</span><span style="--i:6">R</span><span style="--i:7">A</span></h1>
+      <div class="rule"></div>
+      <div class="kicker">OPEN SOURCE &nbsp;·&nbsp; INDONESIA</div>
+      <div class="type" aria-live="off"><b>&gt;</b><span id="typed">Bangun AI agent.</span><i class="cursor"></i></div>
       <p class="lead">Olyssara adalah komunitas open source Indonesia. Kami membangun, belajar, dan berbagi kode bersama, dengan fokus pada AI agent, tools pendukungnya, dan ide-ide eksperimental yang menarik.</p>
       <div class="actions">
-        <a class="btn btn-solid" href="https://github.com/Olyssara" target="_blank" rel="noopener">Gabung di GitHub</a>
-        <a class="btn btn-line" href="#fokus">Lihat fokus kami</a>
+        <a class="btn solid" href="https://github.com/Olyssara" target="_blank" rel="noopener">Gabung di GitHub</a>
+        <a class="btn ghost" href="#fokus">Lihat fokus kami</a>
       </div>
     </div>
-    <svg class="mark" viewBox="-120 -120 240 240" role="img" aria-label="Logo Olyssara: dua lingkaran yang saling tumpang tindih"><path id="markPath" fill-rule="evenodd"/></svg>
+    <svg class="orb" viewBox="-230 -230 460 460" role="img" aria-label="Logo Olyssara dengan orbit yang berputar">
+      <defs><radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <circle r="230" fill="url(#gl)"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="0;-360" dur="26s" repeatCount="indefinite"/><circle r="168" fill="none" stroke="#262626" stroke-width="1.5"/><circle cx="168" r="4" fill="#8a8a8a"/></g>
+      <g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="16s" repeatCount="indefinite"/><circle r="128" fill="none" stroke="#4a4a4a" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/><circle cx="128" r="6" fill="#fff"/></g>
+      <g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="40s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1;1.08;1" keyTimes="0;.5;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" dur="6s" repeatCount="indefinite"/><path fill="#fff" fill-rule="evenodd" d="M-106 -38a68 68 0 1 0 136 0a68 68 0 1 0 -136 0ZM-30 38a68 68 0 1 0 136 0a68 68 0 1 0 -136 0Z"/></g></g>
+    </svg>
   </section>
 
-  <section class="section dark" id="fokus">
-    <div class="wrap">
-      <h2 class="title">Yang sedang kami kerjakan</h2>
-      <dl class="rows">
-        <div><dt>AI agent</dt><dd>Membangun agent yang bisa merencanakan, memakai tools, dan menyelesaikan tugas nyata, dari yang sederhana sampai multi-agent.</dd></div>
-        <div><dt><em>Tools</em></dt><dd>Library, CLI, dan integrasi open source yang membuat agent dan developer bekerja lebih cepat.</dd></div>
-        <div><dt>Eksperimen</dt><dd>Ide-ide menarik yang belum tentu berhasil. Kami mencobanya, membagikan hasilnya, dan belajar dari yang gagal.</dd></div>
-      </dl>
+  <section class="marq" aria-label="Topik yang kami geluti">
+    <div class="track">
+      <span>AI Agents<i></i><em>MCP</em><i></i>LLM Tooling<i></i><em>CLI</em><i></i>Automation<i></i><em>RAG</em><i></i>Evals<i></i><em>Prompt Engineering</em><i></i>Multi-agent<i></i><em>Experiments</em><i></i></span>
+      <span aria-hidden="true">AI Agents<i></i><em>MCP</em><i></i>LLM Tooling<i></i><em>CLI</em><i></i>Automation<i></i><em>RAG</em><i></i>Evals<i></i><em>Prompt Engineering</em><i></i>Multi-agent<i></i><em>Experiments</em><i></i></span>
     </div>
   </section>
 
-  <section class="section light how" id="ikut">
-    <div class="wrap grid">
-      <div>
-        <h2>Mulai dari satu pull request.</h2>
-        <ol class="steps">
-          <li><div><strong>Fork repositori</strong><span>Pilih proyek yang kamu minati di GitHub Olyssara, lalu klik Fork.</span></div></li>
-          <li><div><strong>Clone dan buat branch</strong><span>Salin fork-mu ke komputer, lalu buat branch baru untuk perubahanmu.</span></div></li>
-          <li><div><strong>Commit perubahan</strong><span>Tulis pesan commit yang singkat dan jelas.</span></div></li>
-          <li><div><strong>Buka Pull Request</strong><span>Push branch-mu, lalu ajukan untuk di-review bersama.</span></div></li>
-        </ol>
-      </div>
-      <div class="code">
-        <header><span>terminal</span><button class="copy" type="button" id="copyBtn">Salin</button></header>
+  <section id="fokus">
+    <div class="head"><h2>Fokus kami</h2><p class="sub">Tiga hal yang paling sering kami kerjakan bersama.</p></div>
+    <div class="grid3">
+      <article class="card pill" style="--d:0s">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fff" stroke-width="2.5" stroke-dasharray="4 7" stroke-linecap="round"><line x1="12" y1="14" x2="54" y2="20"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1.4s" repeatCount="indefinite"/></line><line x1="54" y1="20" x2="32" y2="54"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1.4s" repeatCount="indefinite"/></line><line x1="32" y1="54" x2="12" y2="14"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1.4s" repeatCount="indefinite"/></line></g><g fill="#fff"><circle cx="12" cy="14" r="7"><animate attributeName="r" values="6;9;6" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="54" cy="20" r="7"><animate attributeName="r" values="6;9;6" dur="2.4s" begin=".5s" repeatCount="indefinite"/></circle><circle cx="32" cy="54" r="7"><animate attributeName="r" values="6;9;6" dur="2.4s" begin="1s" repeatCount="indefinite"/></circle></g></svg>
+        <h3>Agents</h3><p>Membangun agent yang bisa berpikir, memakai tools, dan menyelesaikan tugas nyata, dari yang sederhana sampai multi-agent.</p>
+      </article>
+      <article class="card pill" style="--d:.8s">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><g><animateTransform attributeName="transform" type="translate" values="0 0;-4 0;0 0" dur="2.4s" repeatCount="indefinite"/><polyline points="22,14 6,32 22,50"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;4 0;0 0" dur="2.4s" repeatCount="indefinite"/><polyline points="42,14 58,32 42,50"/></g><line x1="37" y1="10" x2="27" y2="54" stroke-dasharray="48"><animate attributeName="stroke-dashoffset" values="48;0;0;-48" keyTimes="0;.4;.7;1" dur="2.4s" repeatCount="indefinite"/></line></g></svg>
+        <h3>Tools</h3><p>Library, CLI, dan integrasi open source yang membuat agent dan developer bekerja lebih cepat.</p>
+      </article>
+      <article class="card pill" style="--d:1.6s">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32)"><g><animateTransform attributeName="transform" type="rotate" values="0;90" dur="4s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1;.7;1" keyTimes="0;.5;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" dur="4s" repeatCount="indefinite"/><path fill="#fff" d="M0 -30Q2 -2 30 0Q2 2 0 30Q-2 2 -30 0Q-2 -2 0 -30Z"/></g></g></g><circle cx="54" cy="10" r="3" fill="#fff"><animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/></circle><circle cx="8" cy="54" r="2.5" fill="#fff"><animate attributeName="opacity" values="1;.2;1" dur="2.6s" repeatCount="indefinite"/></circle></svg>
+        <h3>Experiments</h3><p>Ide menarik yang belum tentu berhasil. Dicoba, dibagikan hasilnya, dan dipelajari bersama, termasuk saat gagal.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="ide">
+    <div class="head"><h2>Ide yang bisa kamu bawa</h2><p class="sub">Beberapa arah yang kami suka. Punya yang lain? Justru itu yang kami cari.</p></div>
+    <div class="ideas">
+      <div><h3>Agent peninjau kode</h3><p>Agent yang membaca pull request lalu memberi saran perbaikan.</p></div>
+      <div><h3>Tools MCP komunitas</h3><p>Kumpulan server dan integrasi yang bisa dipakai ulang siapa saja.</p></div>
+      <div><h3>Evaluasi agent</h3><p>Cara sederhana untuk menguji apakah sebuah agent bekerja dengan baik.</p></div>
+      <div><h3>Manajer prompt</h3><p>CLI untuk menyimpan, membandingkan, dan memberi versi pada prompt.</p></div>
+      <div><h3>Riset multi-agent</h3><p>Beberapa agent bekerja sama menyelesaikan satu tugas besar.</p></div>
+      <div><h3>Playground eksperimen</h3><p>Ruang untuk mencoba ide liar tanpa takut gagal.</p></div>
+    </div>
+    <p class="note">Ini contoh arah, bukan daftar proyek resmi.</p>
+  </section>
+
+  <section class="how" id="ikut">
+    <h2>Mulai dari satu pull request</h2>
+    <p class="sub">Siapa pun boleh ikut, dari pemula sampai veteran. Satu perubahan kecil pun berarti.</p>
+    <ol class="flow">
+      <span class="dot"></span>
+      <li style="--k:0"><div class="node">1</div><h3>Fork</h3><p>Salin repo ke akun kamu.</p></li>
+      <li style="--k:1"><div class="node">2</div><h3>Commit</h3><p>Tulis perubahan kecil dan jelas.</p></li>
+      <li style="--k:2"><div class="node">3</div><h3>Pull Request</h3><p>Ajukan untuk di-review bersama.</p></li>
+      <li style="--k:3"><div class="node">4</div><h3>Merge</h3><p>Gabung ke branch utama. Selesai!</p></li>
+    </ol>
+    <div class="term">
+      <header><span><i></i><i></i><i></i>&nbsp; terminal</span><button class="copy" type="button" id="copyBtn">Salin</button></header>
 <pre id="cmd"><span class="c"># clone fork milikmu</span>
 git clone https://github.com/&lt;username&gt;/&lt;repo&gt;.git
 cd &lt;repo&gt;
 
-<span class="c"># buat branch baru</span>
+<span class="c"># buat branch, commit, lalu push</span>
 git checkout -b fitur/nama-fitur
-
-<span class="c"># commit dan push</span>
 git add .
 git commit -m "feat: tambah fitur keren"
 git push origin fitur/nama-fitur</pre>
+    </div>
+  </section>
+
+  <section id="prinsip">
+    <div class="head"><h2>Prinsip kami</h2></div>
+    <div class="pr-wrap">
+      <div class="pr-list">
+        <button class="pr-tab on" type="button" data-i="0" aria-pressed="true">Terbuka</button>
+        <button class="pr-tab" type="button" data-i="1" aria-pressed="false">Ramah</button>
+        <button class="pr-tab" type="button" data-i="2" aria-pressed="false">Eksperimental</button>
+        <button class="pr-tab" type="button" data-i="3" aria-pressed="false">Berbagi</button>
+      </div>
+      <div class="pr-view" aria-live="polite">
+        <div class="pr-ic" aria-hidden="true">
+          <svg class="on" viewBox="0 0 64 64"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="24" stroke-dasharray="120 31"><animateTransform attributeName="transform" type="rotate" values="0 32 32;360 32 32" dur="8s" repeatCount="indefinite"/></circle></g><circle cx="32" cy="32" r="5" fill="#fff"><animate attributeName="r" values="4;7;4" dur="2s" repeatCount="indefinite"/></circle></svg>
+          <svg viewBox="0 0 64 64"><g fill="none" stroke="#fff" stroke-width="4"><circle cx="22" cy="32" r="16"><animate attributeName="cx" values="16;25;16" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></circle><circle cx="42" cy="32" r="16"><animate attributeName="cx" values="48;39;48" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></circle></g></svg>
+          <svg viewBox="0 0 64 64"><g transform="translate(32 32)"><g><animateTransform attributeName="transform" type="rotate" values="0;90" dur="4s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1;.7;1" keyTimes="0;.5;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" dur="4s" repeatCount="indefinite"/><path fill="#fff" d="M0 -30Q2 -2 30 0Q2 2 0 30Q-2 2 -30 0Q-2 -2 0 -30Z"/></g></g></g><circle cx="54" cy="10" r="3" fill="#fff"><animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/></circle><circle cx="8" cy="54" r="2.5" fill="#fff"><animate attributeName="opacity" values="1;.2;1" dur="2.6s" repeatCount="indefinite"/></circle></svg>
+          <svg viewBox="0 0 64 64"><g stroke="#fff" stroke-width="2.5" stroke-dasharray="4 7" stroke-linecap="round"><line x1="32" y1="32" x2="10" y2="12"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1.4s" repeatCount="indefinite"/></line><line x1="32" y1="32" x2="56" y2="16"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1.4s" repeatCount="indefinite"/></line><line x1="32" y1="32" x2="46" y2="56"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1.4s" repeatCount="indefinite"/></line><line x1="32" y1="32" x2="8" y2="48"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1.4s" repeatCount="indefinite"/></line></g><g fill="#fff"><circle cx="32" cy="32" r="8"/><circle cx="10" cy="12" r="4"><animate attributeName="r" values="3;5.5;3" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="56" cy="16" r="4"><animate attributeName="r" values="3;5.5;3" dur="2.4s" begin=".6s" repeatCount="indefinite"/></circle><circle cx="46" cy="56" r="4"><animate attributeName="r" values="3;5.5;3" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="8" cy="48" r="4"><animate attributeName="r" values="3;5.5;3" dur="2.4s" begin="1.8s" repeatCount="indefinite"/></circle></g></svg>
+        </div>
+        <p id="prText">Kode, keputusan, dan diskusi sebisa mungkin dilakukan secara publik, supaya siapa pun bisa melihat, belajar, dan ikut.</p>
       </div>
     </div>
   </section>
 
-  <section class="section dark cta">
-    <h2>Punya ide yang ingin dicoba?</h2>
-    <p>Datang saja. Satu perubahan kecil pun berarti, dan semua level kemampuan diterima.</p>
-    <div class="actions">
-      <a class="btn btn-solid" href="https://github.com/Olyssara" target="_blank" rel="noopener">Buka Olyssara di GitHub</a>
+  <section id="faq">
+    <div class="head"><h2>Pertanyaan umum</h2></div>
+    <div class="faq">
+      <details><summary>Siapa yang boleh bergabung?</summary><p>Siapa saja yang tertarik pada open source, AI agent, atau sekadar ingin belajar. Pemula sangat diterima.</p></details>
+      <details><summary>Apakah harus paham AI dulu?</summary><p>Tidak. Kamu bisa mulai dari memperbaiki dokumentasi, mencoba tools lalu memberi masukan, atau perbaikan kecil lainnya.</p></details>
+      <details><summary>Bagaimana cara mulai berkontribusi?</summary><p>Fork repositori, buat branch, commit perubahanmu, lalu buka pull request. Langkah lengkapnya ada di bagian atas.</p></details>
+      <details><summary>Boleh membawa ide sendiri?</summary><p>Boleh. Ide eksperimental justru yang kami cari. Ceritakan idemu lewat issue atau pull request di repositori kami.</p></details>
     </div>
   </section>
+
+  <section class="cta">
+    <h2>Punya ide yang ingin dicoba?</h2>
+    <p>Datang saja. Satu perubahan kecil pun berarti, dan semua level kemampuan diterima.</p>
+    <div class="actions"><a class="btn solid" href="https://github.com/Olyssara" target="_blank" rel="noopener">Buka Olyssara di GitHub</a></div>
+  </section>
+
+  <footer class="foot">
+    <svg class="m" viewBox="-120 -120 240 240" aria-hidden="true"><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="12s" repeatCount="indefinite"/><use href="#mk" x="-120" y="-120" width="240" height="240"/></g></svg>
+    <h3>Olyssara Community</h3>
+    <p>Dibuat dengan <svg class="heart" viewBox="-12 -14 24 24" role="img" aria-label="cinta"><path d="M0 6C-12 -3-8-13 0-7 8-13 12-3 0 6Z"/></svg> di Indonesia.</p>
+    <nav aria-label="Tautan footer"><a href="https://github.com/Olyssara" target="_blank" rel="noopener">GitHub</a><a href="https://olyssara.cv">olyssara.cv</a></nav>
+    <svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+      <path style="--s:14s;--x:-1200px" fill="#101010" d="M0 30Q150 16 300 30T600 30T900 30T1200 30T1500 30T1800 30T2100 30T2400 30V100H0Z"/>
+      <path style="--s:9s;--x:1200px;transform:translateX(-1200px)" fill="#171717" d="M0 44Q150 33 300 44T600 44T900 44T1200 44T1500 44T1800 44T2100 44T2400 44V100H0Z"/>
+      <path style="--s:6.5s;--x:-1200px" fill="#1f1f1f" d="M0 60Q150 51 300 60T600 60T900 60T1200 60T1500 60T1800 60T2100 60T2400 60V100H0Z"/>
+    </svg>
+  </footer>
+  <div class="bottom"></div>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <span>&copy; 2026 Olyssara Community. Dibuat dengan <svg class="heart" viewBox="-12 -14 24 24" aria-label="cinta" role="img"><path d="M0 6C-12 -3-8-13 0-7 8-13 12-3 0 6Z"/></svg> di Indonesia.</span>
-    <nav aria-label="Tautan footer">
-      <a href="https://github.com/Olyssara" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://olyssara.cv">olyssara.cv</a>
-    </nav>
-  </div>
-</footer>
-
 <script>
-(function () {
-  /* Logo interaktif: dua lingkaran bergabung saat dimuat, lalu mengikuti kursor dan scroll */
-  var path = document.getElementById('markPath'), R = 68;
+(function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var BASE = 108, st = { s: reduce ? BASE : 340, a: 45 }, tg = { s: BASE, a: 45 };
 
-  function circ(x, y) {
-    return 'M' + (x - R) + ' ' + y + 'a' + R + ' ' + R + ' 0 1 0 ' + 2 * R + ' 0a' + R + ' ' + R + ' 0 1 0 ' + (-2 * R) + ' 0Z';
+  /* bintang berkedip */
+  var st = document.getElementById('stars'), h = '';
+  for (var i = 0; i < 16; i++) {
+    var s = 1.5 + Math.random() * 1.6;
+    h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) + 'px;--d:' + (3 + Math.random() * 2).toFixed(1) + 's;--b:' + (Math.random() * 3).toFixed(1) + 's"></i>';
   }
-  function draw() {
-    var r = st.a * Math.PI / 180, h = st.s / 2, dx = Math.cos(r) * h, dy = Math.sin(r) * h;
-    path.setAttribute('d', circ(-dx, -dy) + circ(dx, dy));
-  }
-  function target(px, py) {
-    var sc = Math.min(window.scrollY / window.innerHeight, 1);
-    tg.s = BASE + sc * 90 + (py || 0) * 26;
-    tg.a = 45 + (px || 0) * 35 + sc * 20;
-  }
-  var px = 0, py = 0, running = false;
-  function tick() {
-    st.s += (tg.s - st.s) * 0.07;
-    st.a += (tg.a - st.a) * 0.07;
-    draw();
-    if (Math.abs(tg.s - st.s) > 0.05 || Math.abs(tg.a - st.a) > 0.05) requestAnimationFrame(tick);
-    else running = false;
-  }
-  function go() { if (!running) { running = true; requestAnimationFrame(tick); } }
+  st.innerHTML = h;
 
-  draw();
-  if (reduce) return;
-  window.addEventListener('pointermove', function (e) {
-    px = e.clientX / window.innerWidth * 2 - 1;
-    py = e.clientY / window.innerHeight * 2 - 1;
-    target(px, py); go();
-  }, { passive: true });
-  window.addEventListener('scroll', function () { target(px, py); go(); }, { passive: true });
-  go();
-})();
+  /* mengetik bergantian */
+  var el = document.getElementById('typed');
+  var words = ['Bangun AI agent.', 'Buat tools berguna.', 'Coba ide liar.'], w = 0, c = 0, del = false;
+  if (!reduce) {
+    (function loop() {
+      var t = words[w];
+      el.textContent = t.slice(0, c);
+      var d = del ? 28 : 65;
+      if (!del && c === t.length) { del = true; d = 1700; }
+      else if (del && c === 0) { del = false; w = (w + 1) % words.length; d = 350; }
+      c += del ? -1 : 1;
+      setTimeout(loop, d);
+    })();
+  }
 
-/* Salin perintah */
-(function () {
-  var btn = document.getElementById('copyBtn'), pre = document.getElementById('cmd'), t;
+  /* salin perintah */
+  var btn = document.getElementById('copyBtn'), pre = document.getElementById('cmd'), tm;
   btn.addEventListener('click', function () {
     var text = pre.textContent;
-    function done(ok) {
-      btn.textContent = ok ? 'Tersalin' : 'Gagal, salin manual';
-      clearTimeout(t); t = setTimeout(function () { btn.textContent = 'Salin'; }, 1800);
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-    } else {
-      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    function done(ok) { btn.textContent = ok ? 'Tersalin' : 'Gagal, salin manual'; clearTimeout(tm); tm = setTimeout(function () { btn.textContent = 'Salin'; }, 1800); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
       document.body.appendChild(ta); ta.select();
       var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta); done(ok);
     }
   });
+
+  /* prinsip: ganti otomatis, bisa diklik */
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('.pr-tab')), ics = document.querySelectorAll('.pr-ic svg'), txt = document.getElementById('prText'), cur = 0, tm;
+    var copy = ['Kode, keputusan, dan diskusi sebisa mungkin dilakukan secara publik, supaya siapa pun bisa melihat, belajar, dan ikut.',
+      'Pertanyaan pemula selalu disambut. Tidak ada pertanyaan yang bodoh, dan tidak ada yang dibiarkan sendirian.',
+      'Boleh mencoba ide liar dan boleh gagal, asalkan hasilnya dibagikan supaya semua ikut belajar.',
+      'Yang kita pelajari hari ini adalah bahan belajar orang lain besok. Tulis, dokumentasikan, dan bagikan.'];
+    function set(i) {
+      cur = i;
+      tabs.forEach(function (t, k) {
+        var on = k === i; t.classList.remove('on'); void t.offsetWidth;
+        if (on) t.classList.add('on'); t.setAttribute('aria-pressed', on);
+        ics[k].classList.toggle('on', on);
+      });
+      txt.textContent = copy[i];
+      clearTimeout(tm);
+      if (!reduce) tm = setTimeout(function () { set((cur + 1) % tabs.length); }, 5500);
+    }
+    tabs.forEach(function (t, k) { t.addEventListener('click', function () { set(k); }); });
+    set(0);
+  })();
 })();
 </script>
 </body>
